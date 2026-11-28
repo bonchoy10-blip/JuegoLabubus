@@ -13,7 +13,6 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     public float anguloMinimo = 15f;
     public float anguloMaximo = 65f;
     public float tiempoEspera = 2f;
-    public float tiempoVuelo = 3f;
 
     private ControladorTurnos controladorTurnos;
 
@@ -41,13 +40,11 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     {
         StopAllCoroutines();
 
-        // Primero permitir modificar la velocidad
         proyectilNinos.isKinematic = false;
 
         proyectilNinos.linearVelocity = Vector3.zero;
         proyectilNinos.angularVelocity = Vector3.zero;
 
-        // Después volver a dejarlo quieto
         proyectilNinos.isKinematic = true;
         proyectilNinos.useGravity = false;
 
@@ -81,7 +78,7 @@ public class DisparoAutomaticoNinos : MonoBehaviour
             ForceMode.Impulse
         );
 
-        yield return new WaitForSeconds(tiempoVuelo);
+        Debug.Log("¡El niño ha disparado!");
 
         if (controladorTurnos != null)
             controladorTurnos.SiguienteTurno();

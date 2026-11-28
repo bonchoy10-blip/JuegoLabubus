@@ -159,6 +159,8 @@ public class ControladorLanzamiento : MonoBehaviour
             ForceMode.Impulse
         );
 
+        Debug.Log("¡El animal ha disparado!");
+
         if (controladorTurnos != null)
             controladorTurnos.SiguienteTurno();
     }
