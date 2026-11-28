@@ -6,7 +6,6 @@ public class DisparoAutomaticoNinos : MonoBehaviour
 {
     [Header("Referencias")]
     public Rigidbody proyectilNinos;
-    public Transform puntoLanzamientoNino;
 
     [Header("Configuracion")]
     public float fuerzaDisparo = 120f;
@@ -14,53 +13,54 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     public float anguloMinimo = 15f;
     public float anguloMaximo = 65f;
     public float tiempoEspera = 2f;
+    public float tiempoVuelo = 3f;
 
-    private bool disparoRealizado = false;
+    private ControladorTurnos controladorTurnos;
 
     void Start()
     {
-        PrepararProyectil();
+        controladorTurnos =
+            FindFirstObjectByType<ControladorTurnos>();
+
+        proyectilNinos.isKinematic = true;
+        proyectilNinos.useGravity = false;
     }
 
     void FixedUpdate()
     {
-        if (!disparoRealizado)
-            return;
-
-        proyectilNinos.AddForce(
-            Vector3.down * gravedadPersonalizada,
-            ForceMode.Acceleration
-        );
-    }
-
-    void PrepararProyectil()
-    {
-        proyectilNinos.transform.position =
-            puntoLanzamientoNino.position;
-
-        proyectilNinos.useGravity = false;
-        proyectilNinos.isKinematic = true;
-    }
-
-    public void IniciarDisparo()
-    {
-        if (!disparoRealizado)
+        if (!proyectilNinos.isKinematic)
         {
-            StartCoroutine(DispararConRetraso());
+            proyectilNinos.AddForce(
+                Vector3.down * gravedadPersonalizada,
+                ForceMode.Acceleration
+            );
         }
     }
 
-    IEnumerator DispararConRetraso()
+    public void ActivarTurno(Transform puntoLanzamiento)
+    {
+        StopAllCoroutines();
+
+        // Primero permitir modificar la velocidad
+        proyectilNinos.isKinematic = false;
+
+        proyectilNinos.linearVelocity = Vector3.zero;
+        proyectilNinos.angularVelocity = Vector3.zero;
+
+        // Después volver a dejarlo quieto
+        proyectilNinos.isKinematic = true;
+        proyectilNinos.useGravity = false;
+
+        proyectilNinos.transform.position =
+            puntoLanzamiento.position;
+
+        StartCoroutine(Disparar());
+    }
+
+    IEnumerator Disparar()
     {
         yield return new WaitForSeconds(tiempoEspera);
 
-        proyectilNinos.transform.position =
-            puntoLanzamientoNino.position;
-
-        proyectilNinos.isKinematic = false;
-        proyectilNinos.useGravity = false;
-
-        // Elegir un angulo aleatorio
         float angulo = Random.Range(
             anguloMinimo,
             anguloMaximo
@@ -68,18 +68,22 @@ public class DisparoAutomaticoNinos : MonoBehaviour
 
         float radianes = angulo * Mathf.Deg2Rad;
 
-        // Direccion hacia la izquierda y hacia arriba
         Vector3 direccion = new Vector3(
             -Mathf.Cos(radianes),
             Mathf.Sin(radianes),
             0f
         );
 
+        proyectilNinos.isKinematic = false;
+
         proyectilNinos.AddForce(
             direccion * fuerzaDisparo,
             ForceMode.Impulse
         );
 
-        disparoRealizado = true;
+        yield return new WaitForSeconds(tiempoVuelo);
+
+        if (controladorTurnos != null)
+            controladorTurnos.SiguienteTurno();
     }
 }

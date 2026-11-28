@@ -5,7 +5,6 @@ public class ControladorLanzamiento : MonoBehaviour
 {
     [Header("Referencias")]
     public Rigidbody proyectil;
-    public Transform puntoLanzamiento;
     public LineRenderer lineaTrayectoria;
 
     [Header("Configuracion")]
@@ -16,15 +15,19 @@ public class ControladorLanzamiento : MonoBehaviour
 
     private Camera camara;
     private Vector3 posicionInicial;
+
     private bool apuntando = false;
     private bool lanzado = false;
+    private bool puedeDisparar = false;
+
+    private ControladorTurnos controladorTurnos;
 
     void Start()
     {
         camara = Camera.main;
-        posicionInicial = puntoLanzamiento.position;
 
-        PrepararProyectil();
+        controladorTurnos =
+            FindFirstObjectByType<ControladorTurnos>();
 
         if (lineaTrayectoria != null)
         {
@@ -35,23 +38,17 @@ public class ControladorLanzamiento : MonoBehaviour
 
     void Update()
     {
-        if (lanzado)
+        if (!puedeDisparar || lanzado)
             return;
 
         if (Input.GetMouseButtonDown(0))
-        {
             apuntando = true;
-        }
 
         if (apuntando && Input.GetMouseButton(0))
-        {
             Apuntar();
-        }
 
         if (apuntando && Input.GetMouseButtonUp(0))
-        {
             Lanzar();
-        }
     }
 
     void FixedUpdate()
@@ -65,11 +62,34 @@ public class ControladorLanzamiento : MonoBehaviour
         );
     }
 
-    void PrepararProyectil()
+    public void ActivarTurno(Transform nuevoPunto)
     {
-        proyectil.transform.position = posicionInicial;
-        proyectil.useGravity = false;
+        PrepararTurno(nuevoPunto);
+        puedeDisparar = true;
+
+        Debug.Log("¡Animal listo para disparar!");
+    }
+
+    public void PrepararTurno(Transform nuevoPunto)
+    {
+        posicionInicial = nuevoPunto.position;
+
+        apuntando = false;
+        lanzado = false;
+        puedeDisparar = false;
+
+        proyectil.isKinematic = false;
+
+        proyectil.linearVelocity = Vector3.zero;
+        proyectil.angularVelocity = Vector3.zero;
+
         proyectil.isKinematic = true;
+        proyectil.useGravity = false;
+
+        proyectil.transform.position = posicionInicial;
+
+        if (lineaTrayectoria != null)
+            lineaTrayectoria.enabled = false;
     }
 
     void Apuntar()
@@ -99,16 +119,12 @@ public class ControladorLanzamiento : MonoBehaviour
         {
             lineaTrayectoria.enabled = true;
 
-            Vector3 direccionLanzamiento = direccion.normalized;
-
-            lineaTrayectoria.SetPosition(
-                0, posicionInicial
-            );
+            lineaTrayectoria.SetPosition(0, posicionInicial);
 
             lineaTrayectoria.SetPosition(
                 1,
                 posicionInicial +
-                direccionLanzamiento * longitudLinea
+                direccion.normalized * longitudLinea
             );
         }
     }
@@ -117,21 +133,18 @@ public class ControladorLanzamiento : MonoBehaviour
     {
         apuntando = false;
         lanzado = true;
+        puedeDisparar = false;
 
         if (lineaTrayectoria != null)
-        {
             lineaTrayectoria.enabled = false;
-        }
 
         Vector3 direccion =
             posicionInicial - proyectil.transform.position;
 
         direccion.z = 0f;
 
-        float distancia = direccion.magnitude;
-
         float fuerza = Mathf.Clamp(
-            distancia / distanciaMaxima,
+            direccion.magnitude / distanciaMaxima,
             0f,
             1f
         ) * fuerzaMaxima;
@@ -146,13 +159,7 @@ public class ControladorLanzamiento : MonoBehaviour
             ForceMode.Impulse
         );
 
-        DisparoAutomaticoNinos enemigos =
-    FindFirstObjectByType<DisparoAutomaticoNinos>();
-
-        if (enemigos != null)
-        {
-            enemigos.IniciarDisparo();
-        }
-
+        if (controladorTurnos != null)
+            controladorTurnos.SiguienteTurno();
     }
 }
