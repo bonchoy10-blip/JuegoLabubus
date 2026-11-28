@@ -145,5 +145,14 @@ public class ControladorLanzamiento : MonoBehaviour
             direccion.normalized * fuerza,
             ForceMode.Impulse
         );
+
+        DisparoAutomaticoNinos enemigos =
+    FindFirstObjectByType<DisparoAutomaticoNinos>();
+
+        if (enemigos != null)
+        {
+            enemigos.IniciarDisparo();
+        }
+
     }
 }
