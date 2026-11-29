@@ -15,11 +15,15 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     public float tiempoEspera = 2f;
 
     private ControladorTurnos controladorTurnos;
+    private DetectorImpactos detectorImpactos;
 
     void Start()
     {
         controladorTurnos =
             FindFirstObjectByType<ControladorTurnos>();
+
+        detectorImpactos =
+            proyectilNinos.GetComponent<DetectorImpactos>();
 
         proyectilNinos.isKinematic = true;
         proyectilNinos.useGravity = false;
@@ -50,6 +54,9 @@ public class DisparoAutomaticoNinos : MonoBehaviour
 
         proyectilNinos.transform.position =
             puntoLanzamiento.position;
+
+        if (detectorImpactos != null)
+            detectorImpactos.ReiniciarImpactos();
 
         StartCoroutine(Disparar());
     }

@@ -21,7 +21,6 @@ public class MusicaPersistente : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        // Iniciar con la música del menú
         CambiarMusica(musicaMenu);
     }
 
@@ -37,5 +36,10 @@ public class MusicaPersistente : MonoBehaviour
     public void ReproducirMusicaJuego()
     {
         CambiarMusica(musicaJuego);
+    }
+
+    public void ReproducirMusicaMenu()
+    {
+        CambiarMusica(musicaMenu);
     }
 }

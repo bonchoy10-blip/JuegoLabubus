@@ -1,0 +1,80 @@
+
+using UnityEngine;
+
+public class VidaPersonaje : MonoBehaviour
+{
+    [Header("Equipo")]
+    public bool esAnimal = true;
+
+    [Header("Vida")]
+    public int vidaMaxima = 2;
+
+    [Header("Sprites de vida")]
+    public Sprite spriteVidaMedia;
+    public Sprite spriteSinVida;
+    public SpriteRenderer indicadorVida;
+
+    private int vidaActual;
+    private bool eliminado = false;
+
+    public bool EstaVivo
+    {
+        get { return vidaActual > 0; }
+    }
+
+    public bool EsAnimal
+    {
+        get { return esAnimal; }
+    }
+
+    void Awake()
+    {
+        vidaActual = vidaMaxima;
+
+        if (indicadorVida != null)
+            indicadorVida.enabled = false;
+    }
+
+    public void RecibirDanio()
+    {
+        if (eliminado)
+            return;
+
+        vidaActual--;
+
+        Debug.Log(
+            gameObject.name + " recibió daño. Vida restante: " + vidaActual
+        );
+
+        if (vidaActual == 1)
+        {
+            MostrarVidaMedia();
+        }
+        else if (vidaActual <= 0)
+        {
+            MostrarSinVida();
+        }
+    }
+
+    void MostrarVidaMedia()
+    {
+        if (indicadorVida != null)
+        {
+            indicadorVida.sprite = spriteVidaMedia;
+            indicadorVida.enabled = true;
+        }
+    }
+
+    void MostrarSinVida()
+    {
+        eliminado = true;
+
+        if (indicadorVida != null)
+        {
+            indicadorVida.sprite = spriteSinVida;
+            indicadorVida.enabled = true;
+        }
+
+        Debug.Log(gameObject.name + " quedó fuera de combate.");
+    }
+}

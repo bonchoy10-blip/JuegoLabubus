@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Pantalla_opciones.unity
     guid: 0d3d0ad6a2bc78143acdcd8bb0d39f6c
+  - enabled: 1
+    path: Assets/Scenes/Pausa.unity
+    guid: 8659b16b1ec32244b8b3f1616904efb3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

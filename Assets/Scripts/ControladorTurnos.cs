@@ -19,6 +19,7 @@ public class ControladorTurnos : MonoBehaviour
 
     private int turnoActual = 0;
     private bool esperando = false;
+    private bool partidaTerminada = false;
 
     private ControladorLanzamiento controladorAnimales;
     private DisparoAutomaticoNinos controladorNinos;
@@ -50,29 +51,86 @@ public class ControladorTurnos : MonoBehaviour
 
     void IniciarTurno()
     {
-        if (turnoActual >= 6)
-            turnoActual = 0;
+        if (partidaTerminada)
+            return;
 
-        if (turnoActual % 2 == 0)
+        // Comprobar si algún equipo ha sido derrotado
+        bool animalesVivos = HayPersonajesVivos(puntosAnimales);
+        bool ninosVivos = HayPersonajesVivos(puntosNinos);
+
+        if (!animalesVivos || !ninosVivos)
         {
-            int indiceAnimal = turnoActual / 2;
-
-            Debug.Log(
-                "¡Turno del animal " + (indiceAnimal + 1) + "!"
-            );
-
-            StartCoroutine(PrepararTurnoAnimal(indiceAnimal));
+            TerminarPartida(animalesVivos);
+            return;
         }
-        else
+
+        // Buscar el siguiente personaje que siga vivo
+        int intentos = 0;
+
+        while (intentos < 6)
         {
-            int indiceNino = turnoActual / 2;
+            int indice = turnoActual % 6;
 
-            Debug.Log(
-                "¡Turno del niño " + (indiceNino + 1) + "!"
-            );
+            if (indice % 2 == 0)
+            {
+                int indiceAnimal = indice / 2;
 
-            StartCoroutine(PrepararTurnoNino(indiceNino));
+                if (EstaVivo(puntosAnimales[indiceAnimal]))
+                {
+                    Debug.Log(
+                        "¡Turno del animal " + (indiceAnimal + 1) + "!"
+                    );
+
+                    StartCoroutine(
+                        PrepararTurnoAnimal(indiceAnimal)
+                    );
+
+                    return;
+                }
+            }
+            else
+            {
+                int indiceNino = indice / 2;
+
+                if (EstaVivo(puntosNinos[indiceNino]))
+                {
+                    Debug.Log(
+                        "¡Turno del niño " + (indiceNino + 1) + "!"
+                    );
+
+                    StartCoroutine(
+                        PrepararTurnoNino(indiceNino)
+                    );
+
+                    return;
+                }
+            }
+
+            // Saltar al siguiente turno
+            turnoActual++;
+            intentos++;
         }
+
+        Debug.LogWarning("No se encontró ningún personaje disponible.");
+    }
+
+    bool EstaVivo(Transform punto)
+    {
+        VidaPersonaje vida =
+            punto.GetComponentInParent<VidaPersonaje>();
+
+        return vida != null && vida.EstaVivo;
+    }
+
+    bool HayPersonajesVivos(Transform[] puntos)
+    {
+        foreach (Transform punto in puntos)
+        {
+            if (EstaVivo(punto))
+                return true;
+        }
+
+        return false;
     }
 
     IEnumerator PrepararTurnoAnimal(int indice)
@@ -80,6 +138,9 @@ public class ControladorTurnos : MonoBehaviour
         yield return controladorCamara.EnfocarPersonaje(
             puntosAnimales[indice]
         );
+
+        if (partidaTerminada)
+            yield break;
 
         controladorAnimales.ActivarTurno(
             puntosAnimales[indice]
@@ -92,6 +153,9 @@ public class ControladorTurnos : MonoBehaviour
             puntosNinos[indice]
         );
 
+        if (partidaTerminada)
+            yield break;
+
         controladorNinos.ActivarTurno(
             puntosNinos[indice]
         );
@@ -99,7 +163,7 @@ public class ControladorTurnos : MonoBehaviour
 
     public void SiguienteTurno()
     {
-        if (esperando)
+        if (esperando || partidaTerminada)
             return;
 
         StartCoroutine(CambiarTurno());
@@ -127,5 +191,19 @@ public class ControladorTurnos : MonoBehaviour
         esperando = false;
 
         IniciarTurno();
+    }
+
+    void TerminarPartida(bool animalesVivos)
+    {
+        partidaTerminada = true;
+
+        if (animalesVivos)
+        {
+            Debug.Log("¡VICTORIA DE LOS ANIMALES!");
+        }
+        else
+        {
+            Debug.Log("¡VICTORIA DE LOS NIÑOS!");
+        }
     }
 }

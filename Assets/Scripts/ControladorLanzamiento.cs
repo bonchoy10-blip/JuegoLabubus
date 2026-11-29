@@ -21,6 +21,7 @@ public class ControladorLanzamiento : MonoBehaviour
     private bool puedeDisparar = false;
 
     private ControladorTurnos controladorTurnos;
+    private DetectorImpactos detectorImpactos;
 
     void Start()
     {
@@ -28,6 +29,9 @@ public class ControladorLanzamiento : MonoBehaviour
 
         controladorTurnos =
             FindFirstObjectByType<ControladorTurnos>();
+
+        detectorImpactos =
+            proyectil.GetComponent<DetectorImpactos>();
 
         if (lineaTrayectoria != null)
         {
@@ -87,6 +91,9 @@ public class ControladorLanzamiento : MonoBehaviour
         proyectil.useGravity = false;
 
         proyectil.transform.position = posicionInicial;
+
+        if (detectorImpactos != null)
+            detectorImpactos.ReiniciarImpactos();
 
         if (lineaTrayectoria != null)
             lineaTrayectoria.enabled = false;
