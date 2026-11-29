@@ -253,6 +253,34 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 1101193009}
+--- !u!1 &71797500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+  m_PrefabInstance: {fileID: 270774126}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &71797501 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+  m_PrefabInstance: {fileID: 270774126}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &71797502 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+  m_PrefabInstance: {fileID: 270774126}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &71797503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71797500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410a0cb4694f50c44a81e0a7525cdd2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorAnimaciones
+  animator: {fileID: 71797502}
 --- !u!1 &76334780
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,6 +463,82 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &270774126
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 326498123}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4154
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4154
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4154
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.33
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.56996715
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8216675
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 110.504
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_Name
+      value: Modelo_Ardilla
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: e8a47a3b835eeee40862b0f141ce05e6, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 71797503}
+  m_SourcePrefab: {fileID: 100100000, guid: be2733ce5f60f0d41a8296a7cd8146a5, type: 3}
 --- !u!1 &326498119
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,6 +552,7 @@ GameObject:
   - component: {fileID: 326498121}
   - component: {fileID: 326498120}
   - component: {fileID: 326498124}
+  - component: {fileID: 326498125}
   m_Layer: 0
   m_Name: Personaje_Animal_3
   m_TagString: Untagged
@@ -485,7 +590,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326498119}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -548,6 +653,7 @@ Transform:
   m_LocalScale: {x: 12.37942, y: 12.37942, z: 12.37942}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 71797501}
   - {fileID: 1583829721}
   - {fileID: 941128268}
   m_Father: {fileID: 0}
@@ -569,6 +675,19 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 941128269}
+--- !u!114 &326498125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326498119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410a0cb4694f50c44a81e0a7525cdd2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorAnimaciones
+  animator: {fileID: 71797502}
 --- !u!1 &414088833
 GameObject:
   m_ObjectHideFlags: 0

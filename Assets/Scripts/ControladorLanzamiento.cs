@@ -22,6 +22,7 @@ public class ControladorLanzamiento : MonoBehaviour
 
     private ControladorTurnos controladorTurnos;
     private DetectorImpactos detectorImpactos;
+    private ControladorAnimaciones animacionesActuales;
 
     void Start()
     {
@@ -69,6 +70,10 @@ public class ControladorLanzamiento : MonoBehaviour
     public void ActivarTurno(Transform nuevoPunto)
     {
         PrepararTurno(nuevoPunto);
+
+        animacionesActuales =
+            nuevoPunto.GetComponentInParent<ControladorAnimaciones>();
+
         puedeDisparar = true;
 
         Debug.Log("¡Animal listo para disparar!");
@@ -165,6 +170,9 @@ public class ControladorLanzamiento : MonoBehaviour
             direccion.normalized * fuerza,
             ForceMode.Impulse
         );
+
+        if (animacionesActuales != null)
+            animacionesActuales.AnimacionLanzar();
 
         Debug.Log("¡El animal ha disparado!");
 

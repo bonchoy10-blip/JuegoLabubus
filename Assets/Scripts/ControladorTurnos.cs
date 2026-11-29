@@ -193,6 +193,26 @@ public class ControladorTurnos : MonoBehaviour
         IniciarTurno();
     }
 
+    void HacerBailar(Transform[] equipo)
+    {
+        foreach (Transform punto in equipo)
+        {
+            VidaPersonaje vida =
+                punto.GetComponentInParent<VidaPersonaje>();
+
+            if (vida != null && vida.EstaVivo)
+            {
+                ControladorAnimaciones animaciones =
+                    vida.GetComponent<ControladorAnimaciones>();
+
+                if (animaciones != null)
+                {
+                    animaciones.AnimacionBailar();
+                }
+            }
+        }
+    }
+
     void TerminarPartida(bool animalesVivos)
     {
         partidaTerminada = true;
@@ -200,10 +220,14 @@ public class ControladorTurnos : MonoBehaviour
         if (animalesVivos)
         {
             Debug.Log("¡VICTORIA DE LOS ANIMALES!");
+            HacerBailar(puntosAnimales);
         }
         else
         {
             Debug.Log("¡VICTORIA DE LOS NIÑOS!");
+            HacerBailar(puntosNinos);
         }
+        
     }
+
 }

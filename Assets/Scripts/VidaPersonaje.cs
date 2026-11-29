@@ -17,6 +17,8 @@ public class VidaPersonaje : MonoBehaviour
     private int vidaActual;
     private bool eliminado = false;
 
+    private ControladorAnimaciones animaciones;
+
     public bool EstaVivo
     {
         get { return vidaActual > 0; }
@@ -30,6 +32,8 @@ public class VidaPersonaje : MonoBehaviour
     void Awake()
     {
         vidaActual = vidaMaxima;
+
+        animaciones = GetComponent<ControladorAnimaciones>();
 
         if (indicadorVida != null)
             indicadorVida.enabled = false;
@@ -74,6 +78,9 @@ public class VidaPersonaje : MonoBehaviour
             indicadorVida.sprite = spriteSinVida;
             indicadorVida.enabled = true;
         }
+
+        if (animaciones != null)
+            animaciones.AnimacionCaer();
 
         Debug.Log(gameObject.name + " quedó fuera de combate.");
     }
