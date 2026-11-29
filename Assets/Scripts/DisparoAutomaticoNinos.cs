@@ -14,8 +14,12 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     public float anguloMaximo = 65f;
     public float tiempoEspera = 2f;
 
+    [Header("Animacion")]
+    public float retrasoAnimacion = 0.4f;
+
     private ControladorTurnos controladorTurnos;
     private DetectorImpactos detectorImpactos;
+    private ControladorAnimaciones animacionesActuales;
 
     void Start()
     {
@@ -44,6 +48,9 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     {
         StopAllCoroutines();
 
+        animacionesActuales =
+            puntoLanzamiento.GetComponentInParent<ControladorAnimaciones>();
+
         proyectilNinos.isKinematic = false;
 
         proyectilNinos.linearVelocity = Vector3.zero;
@@ -64,6 +71,13 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     IEnumerator Disparar()
     {
         yield return new WaitForSeconds(tiempoEspera);
+
+        // Activar animacion del niño
+        if (animacionesActuales != null)
+            animacionesActuales.AnimacionLanzar();
+
+        // Dar tiempo para que comience el movimiento
+        yield return new WaitForSeconds(retrasoAnimacion);
 
         float angulo = Random.Range(
             anguloMinimo,

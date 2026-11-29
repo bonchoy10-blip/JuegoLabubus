@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections;
 
 public class ControladorLanzamiento : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class ControladorLanzamiento : MonoBehaviour
     public float distanciaMaxima = 2f;
     public float longitudLinea = 3f;
     public float gravedadPersonalizada = 20f;
+
+    [Header("Animacion")]
+    public float retrasoAnimacion = 0.4f;
 
     private Camera camara;
     private Vector3 posicionInicial;
@@ -144,7 +148,6 @@ public class ControladorLanzamiento : MonoBehaviour
     void Lanzar()
     {
         apuntando = false;
-        lanzado = true;
         puedeDisparar = false;
 
         if (lineaTrayectoria != null)
@@ -163,6 +166,20 @@ public class ControladorLanzamiento : MonoBehaviour
 
         fuerza *= 4f;
 
+        StartCoroutine(
+            LanzarConRetraso(direccion, fuerza)
+        );
+    }
+
+    IEnumerator LanzarConRetraso(Vector3 direccion, float fuerza)
+    {
+        if (animacionesActuales != null)
+            animacionesActuales.AnimacionLanzar();
+
+        yield return new WaitForSeconds(retrasoAnimacion);
+
+        lanzado = true;
+
         proyectil.isKinematic = false;
         proyectil.useGravity = false;
 
@@ -170,9 +187,6 @@ public class ControladorLanzamiento : MonoBehaviour
             direccion.normalized * fuerza,
             ForceMode.Impulse
         );
-
-        if (animacionesActuales != null)
-            animacionesActuales.AnimacionLanzar();
 
         Debug.Log("¡El animal ha disparado!");
 
