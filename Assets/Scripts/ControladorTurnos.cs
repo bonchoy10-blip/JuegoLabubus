@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class ControladorTurnos : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class ControladorTurnos : MonoBehaviour
 
     [Header("Configuracion")]
     public float tiempoEntreTurnos = 1f;
+
+    [Header("Pantalla de resultados")]
+    public float tiempoCelebracion = 3f;
 
     private int turnoActual = 0;
     private bool esperando = false;
@@ -217,6 +221,8 @@ public class ControladorTurnos : MonoBehaviour
     {
         partidaTerminada = true;
 
+        ControladorResultados.animalesGanaron = animalesVivos;
+
         if (animalesVivos)
         {
             Debug.Log("¡VICTORIA DE LOS ANIMALES!");
@@ -227,7 +233,14 @@ public class ControladorTurnos : MonoBehaviour
             Debug.Log("¡VICTORIA DE LOS NIÑOS!");
             HacerBailar(puntosNinos);
         }
-        
+
+        StartCoroutine(CargarPantallaResultados());
     }
 
+    IEnumerator CargarPantallaResultados()
+    {
+        yield return new WaitForSeconds(tiempoCelebracion);
+
+        SceneManager.LoadScene("Pantalla_resultado");
+    }
 }
