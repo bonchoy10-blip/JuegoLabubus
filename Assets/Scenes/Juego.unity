@@ -716,6 +716,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 745657101}
     m_Modifications:
+    - target: {fileID: -9072280643637766819, guid: d24b0e20f4daed34592f72ef03c7d281, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 95f0b51c4c4840140bf083878a75dc37, type: 2}
     - target: {fileID: -8679921383154817045, guid: d24b0e20f4daed34592f72ef03c7d281, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.907179
@@ -756,6 +760,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3393218995508360958, guid: d24b0e20f4daed34592f72ef03c7d281, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b224ec6ff4b90647abceac15bd99c2d, type: 2}
     - target: {fileID: 919132149155446097, guid: d24b0e20f4daed34592f72ef03c7d281, type: 3}
       propertyPath: m_Name
       value: ninaneutral
@@ -1141,6 +1149,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8382462227987661387, guid: 724cfabc38a1f6549b85bb53628ecf6b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c37df4971ce62d0418c1eb31426bd953, type: 2}
+    - target: {fileID: -7297325345705267054, guid: 724cfabc38a1f6549b85bb53628ecf6b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d49d137b88720c84b93e19bf459ea352, type: 2}
     - target: {fileID: 919132149155446097, guid: 724cfabc38a1f6549b85bb53628ecf6b, type: 3}
       propertyPath: m_Name
       value: ninoneutral
@@ -1941,7 +1957,7 @@ MonoBehaviour:
   anguloMinimo: 15
   anguloMaximo: 65
   tiempoEspera: 0.8
-  retrasoAnimacion: 1
+  retrasoAnimacion: 0.8
 --- !u!114 &931278073
 MonoBehaviour:
   m_ObjectHideFlags: 0
