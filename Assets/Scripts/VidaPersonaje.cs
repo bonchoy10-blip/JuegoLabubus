@@ -14,6 +14,12 @@ public class VidaPersonaje : MonoBehaviour
     public Sprite spriteSinVida;
     public SpriteRenderer indicadorVida;
 
+    [Header("Sonidos")]
+    public AudioClip sonidoImpacto;
+    public AudioClip sonidoCaida;
+
+    private AudioSource reproductorSonido;
+
     private int vidaActual;
     private bool eliminado = false;
 
@@ -35,6 +41,14 @@ public class VidaPersonaje : MonoBehaviour
 
         animaciones = GetComponent<ControladorAnimaciones>();
 
+        reproductorSonido = GetComponent<AudioSource>();
+
+        if (reproductorSonido == null)
+            reproductorSonido = gameObject.AddComponent<AudioSource>();
+
+        reproductorSonido.playOnAwake = false;
+        reproductorSonido.spatialBlend = 0f;
+
         if (indicadorVida != null)
             indicadorVida.enabled = false;
     }
@@ -50,14 +64,22 @@ public class VidaPersonaje : MonoBehaviour
             gameObject.name + " recibió daño. Vida restante: " + vidaActual
         );
 
-        if (vidaActual == 1)
+        if (vidaActual > 0)
         {
+            ReproducirSonido(sonidoImpacto);
             MostrarVidaMedia();
         }
-        else if (vidaActual <= 0)
+        else
         {
+            ReproducirSonido(sonidoImpacto);
             MostrarSinVida();
         }
+    }
+
+    void ReproducirSonido(AudioClip sonido)
+    {
+        if (sonido != null)
+            reproductorSonido.PlayOneShot(sonido);
     }
 
     void MostrarVidaMedia()
@@ -78,6 +100,8 @@ public class VidaPersonaje : MonoBehaviour
             indicadorVida.sprite = spriteSinVida;
             indicadorVida.enabled = true;
         }
+
+        ReproducirSonido(sonidoCaida);
 
         if (animaciones != null)
             animaciones.AnimacionCaer();

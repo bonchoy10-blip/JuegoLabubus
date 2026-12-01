@@ -17,6 +17,11 @@ public class DisparoAutomaticoNinos : MonoBehaviour
     [Header("Animacion")]
     public float retrasoAnimacion = 0.4f;
 
+    [Header("Sonido")]
+    public AudioClip sonidoLanzamiento;
+
+    private AudioSource reproductorSonido;
+
     private ControladorTurnos controladorTurnos;
     private DetectorImpactos detectorImpactos;
     private ControladorAnimaciones animacionesActuales;
@@ -28,6 +33,11 @@ public class DisparoAutomaticoNinos : MonoBehaviour
 
         detectorImpactos =
             proyectilNinos.GetComponent<DetectorImpactos>();
+
+        reproductorSonido = GetComponent<AudioSource>();
+
+        if (reproductorSonido == null)
+            reproductorSonido = gameObject.AddComponent<AudioSource>();
 
         proyectilNinos.isKinematic = true;
         proyectilNinos.useGravity = false;
@@ -78,6 +88,10 @@ public class DisparoAutomaticoNinos : MonoBehaviour
 
         // Dar tiempo para que comience el movimiento
         yield return new WaitForSeconds(retrasoAnimacion);
+
+        // Reproducir sonido del lanzamiento
+        if (sonidoLanzamiento != null)
+            reproductorSonido.PlayOneShot(sonidoLanzamiento);
 
         float angulo = Random.Range(
             anguloMinimo,

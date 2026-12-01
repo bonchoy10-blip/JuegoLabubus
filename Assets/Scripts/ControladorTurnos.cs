@@ -21,6 +21,12 @@ public class ControladorTurnos : MonoBehaviour
     [Header("Pantalla de resultados")]
     public float tiempoCelebracion = 3f;
 
+    [Header("Sonidos de victoria")]
+    public AudioClip sonidoVictoriaAnimales;
+    public AudioClip sonidoVictoriaNinos;
+
+    private AudioSource reproductorSonido;
+
     private int turnoActual = 0;
     private bool esperando = false;
     private bool partidaTerminada = false;
@@ -40,6 +46,14 @@ public class ControladorTurnos : MonoBehaviour
         controladorCamara =
             FindFirstObjectByType<ControladorCamara>();
 
+        reproductorSonido = GetComponent<AudioSource>();
+
+        if (reproductorSonido == null)
+            reproductorSonido = gameObject.AddComponent<AudioSource>();
+
+        reproductorSonido.playOnAwake = false;
+        reproductorSonido.spatialBlend = 0f;
+
         if (controladorAnimales == null ||
             controladorNinos == null ||
             controladorCamara == null)
@@ -58,7 +72,6 @@ public class ControladorTurnos : MonoBehaviour
         if (partidaTerminada)
             return;
 
-        // Comprobar si algún equipo ha sido derrotado
         bool animalesVivos = HayPersonajesVivos(puntosAnimales);
         bool ninosVivos = HayPersonajesVivos(puntosNinos);
 
@@ -68,7 +81,6 @@ public class ControladorTurnos : MonoBehaviour
             return;
         }
 
-        // Buscar el siguiente personaje que siga vivo
         int intentos = 0;
 
         while (intentos < 6)
@@ -110,7 +122,6 @@ public class ControladorTurnos : MonoBehaviour
                 }
             }
 
-            // Saltar al siguiente turno
             turnoActual++;
             intentos++;
         }
@@ -227,11 +238,17 @@ public class ControladorTurnos : MonoBehaviour
         {
             Debug.Log("¡VICTORIA DE LOS ANIMALES!");
             HacerBailar(puntosAnimales);
+
+            if (sonidoVictoriaAnimales != null)
+                reproductorSonido.PlayOneShot(sonidoVictoriaAnimales);
         }
         else
         {
             Debug.Log("¡VICTORIA DE LOS NIÑOS!");
             HacerBailar(puntosNinos);
+
+            if (sonidoVictoriaNinos != null)
+                reproductorSonido.PlayOneShot(sonidoVictoriaNinos);
         }
 
         StartCoroutine(CargarPantallaResultados());

@@ -8,11 +8,6 @@ public class ControladorLanzamiento : MonoBehaviour
     public Rigidbody proyectil;
     public LineRenderer lineaTrayectoria;
 
-    [Header("Interfaz")]
-    public GameObject panelInstrucciones;
-
-    private bool instruccionesMostradas = true;
-
     [Header("Configuracion")]
     public float fuerzaMaxima = 60f;
     public float distanciaMaxima = 2f;
@@ -21,6 +16,16 @@ public class ControladorLanzamiento : MonoBehaviour
 
     [Header("Animacion")]
     public float retrasoAnimacion = 0.4f;
+
+    [Header("Interfaz")]
+    public GameObject panelInstrucciones;
+
+    [Header("Sonido")]
+    public AudioClip sonidoLanzamiento;
+
+    private AudioSource reproductorSonido;
+
+    private bool instruccionesMostradas = true;
 
     private Camera camara;
     private Vector3 posicionInicial;
@@ -42,6 +47,11 @@ public class ControladorLanzamiento : MonoBehaviour
 
         detectorImpactos =
             proyectil.GetComponent<DetectorImpactos>();
+
+        reproductorSonido = GetComponent<AudioSource>();
+
+        if (reproductorSonido == null)
+            reproductorSonido = gameObject.AddComponent<AudioSource>();
 
         if (lineaTrayectoria != null)
         {
@@ -152,11 +162,10 @@ public class ControladorLanzamiento : MonoBehaviour
 
     void Lanzar()
     {
-
         apuntando = false;
         puedeDisparar = false;
 
-        if (instruccionesMostradas)
+        if (instruccionesMostradas && panelInstrucciones != null)
         {
             panelInstrucciones.SetActive(false);
             instruccionesMostradas = false;
@@ -191,6 +200,9 @@ public class ControladorLanzamiento : MonoBehaviour
         yield return new WaitForSeconds(retrasoAnimacion);
 
         lanzado = true;
+
+        if (sonidoLanzamiento != null)
+            reproductorSonido.PlayOneShot(sonidoLanzamiento);
 
         proyectil.isKinematic = false;
         proyectil.useGravity = false;

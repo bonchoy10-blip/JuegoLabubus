@@ -255,6 +255,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 1101193009}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &6560750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -913,6 +915,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 941128269}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &326498125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1934,12 +1938,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControladorLanzamiento
   proyectil: {fileID: 536632558}
   lineaTrayectoria: {fileID: 1037945931}
-  panelInstrucciones: {fileID: 1053710691}
   fuerzaMaxima: 40
   distanciaMaxima: 1
   longitudLinea: 20
   gravedadPersonalizada: 20
   retrasoAnimacion: 0.8
+  panelInstrucciones: {fileID: 1053710691}
+  sonidoLanzamiento: {fileID: 8300000, guid: 6677b1a146089bf4ebb04389957353df, type: 3}
 --- !u!114 &931278072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1959,6 +1964,7 @@ MonoBehaviour:
   anguloMaximo: 65
   tiempoEspera: 0.8
   retrasoAnimacion: 0.8
+  sonidoLanzamiento: {fileID: 8300000, guid: 6677b1a146089bf4ebb04389957353df, type: 3}
 --- !u!114 &931278073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2222,6 +2228,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 89960251}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &942081406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3227,6 +3235,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 518735026}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &1244018415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3772,6 +3782,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 1385126060}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &1461775501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4641,6 +4653,8 @@ MonoBehaviour:
   spriteVidaMedia: {fileID: 1686751584, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   spriteSinVida: {fileID: 1161451340, guid: 58d7ff1baf6aa674ea2539ee39740291, type: 3}
   indicadorVida: {fileID: 2119692490}
+  sonidoImpacto: {fileID: 8300000, guid: 52155866519e210439d4d33d37f567d3, type: 3}
+  sonidoCaida: {fileID: 8300000, guid: a7e643902d8db1d40be14a4855153319, type: 3}
 --- !u!114 &1816876741
 MonoBehaviour:
   m_ObjectHideFlags: 0
