@@ -8,6 +8,11 @@ public class ControladorLanzamiento : MonoBehaviour
     public Rigidbody proyectil;
     public LineRenderer lineaTrayectoria;
 
+    [Header("Interfaz")]
+    public GameObject panelInstrucciones;
+
+    private bool instruccionesMostradas = true;
+
     [Header("Configuracion")]
     public float fuerzaMaxima = 60f;
     public float distanciaMaxima = 2f;
@@ -147,8 +152,15 @@ public class ControladorLanzamiento : MonoBehaviour
 
     void Lanzar()
     {
+
         apuntando = false;
         puedeDisparar = false;
+
+        if (instruccionesMostradas)
+        {
+            panelInstrucciones.SetActive(false);
+            instruccionesMostradas = false;
+        }
 
         if (lineaTrayectoria != null)
             lineaTrayectoria.enabled = false;
