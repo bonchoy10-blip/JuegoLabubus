@@ -3,7 +3,22 @@ guid: ccd30cc840d45bf44a5c042722e49e48
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bocamapache
+    second: {fileID: 2100000, guid: 061bc39f787ae34449046c6f8d4c00b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert1
+    second: {fileID: 2100000, guid: 718eecc44cba96a4bb2b5762949556cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mapachefeo
+    second: {fileID: 2100000, guid: e944148f49a546d498262bc9463ab9f9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

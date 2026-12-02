@@ -3,7 +3,17 @@ guid: 315387d90381d794988332da88252102
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MONORIGJIMETXT_zorro
+    second: {fileID: 2100000, guid: 605d9e03fd6135e45bf14f61d7b43c1b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert1
+    second: {fileID: 2100000, guid: 07aaaf1289fdeb1488757b973e938e87, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
